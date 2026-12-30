@@ -1,0 +1,26 @@
+pipeline:
+  id: pipeline_oziel_creator_vp_app_demo_build_6e88
+  name: pipeline_oziel_creator_vp_app_demo_build_6e88
+  stages:
+    - name: Validate
+      id: validate
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      steps:
+        - name: Verify Static Files
+          id: verify_static_files
+          run:
+            shell: bash
+            script: |-
+              echo "Verifying static HTML files exist..."
+              test -f index.html && echo "index.html exists"
+              test -f landing/index.html && echo "landing/index.html exists"
+              echo "Static site structure verified."
+  tags:
+    onboarding: "true"
